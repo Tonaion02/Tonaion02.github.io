@@ -52,6 +52,8 @@ const CONST = {
     editor_simulator_phone_frame_container_id: "editor_simulator_phone_frame_container_",
     editor_simulator_phone_frame_container_class: "editor-simulator-phone-frame-container",
     aspect_ratio_selector_class: "aspect-ratio-selector",
+    phone_frame_controller_viewport_class: "controller-viewport",
+    phone_frame_controller_dynamic_styles_id: "dynamic-styles",
 
     controller_content_class: "editor-page-controller-content",
     scrollable_container_element_class: "scrollable-container-element",
@@ -108,14 +110,14 @@ class PROJECT {
 
     // T: This is the object that represent the project
     static CURRENT_PROJ = {
+        next_controller_id: 0,
+        next_group_id: 0,
+        next_element_id: 0,
+
         controllers: {
 
         },
     }
-
-    static next_controller_id = 0;
-    static next_group_id = 0;
-    static next_element_id = 0;
 
     // T: This are all the type of input that can be placed in the editor
     static TYPES = {
@@ -141,13 +143,13 @@ class PROJECT {
 
     static new_controller()
     {
-        const controller_id = "controller_" + this.next_controller_id;
+        const controller_id = "controller_" + this.CURRENT_PROJ.next_controller_id;
         this.CURRENT_PROJ.controllers[controller_id] = {
             controller_name: controller_id,
             groups_order: [],
             groups: {},
         };
-        this.next_controller_id += 1;
+        this.CURRENT_PROJ.next_controller_id += 1;
 
         this.CURRENT_PROJ.controllers[controller_id];
 
@@ -159,8 +161,8 @@ class PROJECT {
 
     static new_group(controller_id)
     {
-        const new_group_id = "group_" + this.next_group_id;
-        this.next_group_id += 1;
+        const new_group_id = "group_" + this.CURRENT_PROJ.next_group_id;
+        this.CURRENT_PROJ.next_group_id += 1;
         const new_group = { 
             elems_order: [], 
             elems: {},
@@ -175,8 +177,8 @@ class PROJECT {
     static new_button(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
 
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -205,8 +207,8 @@ class PROJECT {
     static new_slider(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
 
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -240,8 +242,8 @@ class PROJECT {
     static new_checkbox(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
 
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -272,8 +274,8 @@ class PROJECT {
     static new_analog_stick(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
         
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -301,8 +303,8 @@ class PROJECT {
     static new_dpad(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
         
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -333,8 +335,8 @@ class PROJECT {
     static new_radio_buttons(controller_id, group_id)
     {
         const controller = this.CURRENT_PROJ.controllers[controller_id];
-        const new_el_id = "el_" + this.next_element_id;
-        this.next_element_id += 1;
+        const new_el_id = "el_" + this.CURRENT_PROJ.next_element_id;
+        this.CURRENT_PROJ.next_element_id += 1;
         
         const new_group = controller.groups[group_id];
         new_group.elems_order.push(new_el_id);
@@ -559,28 +561,27 @@ class PROJECT {
 
         const controllers = this.CURRENT_PROJ.controllers;
         // let html_text = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\"><title>BombTest</title><script src=\"eruda.js\"></script><link rel=\"stylesheet\" href=\"test_perfect_placement.css\"></head><body><div class=\"controller-viewport\">";
-        // let css_text = "body,html{width:100%;height:100%}.controller-viewport{position:fixed;inset:0;width:100dvw;height:100dvh;overflow:hidden;touch-action:none;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0);background-color:#00f}.control-element{position:absolute;width:auto;aspect-ratio:1/1;background-color:brown}\n";
         let css_text = `
-            body, html {
+            html, body {
+                margin: 0;
                 width: 100%;
                 height: 100%;
-                margin: 0;
-                padding: 0;
-                background-color: #000000; /* Hardware bezel area behind safe inset */
+                background-color: #00ff00; /* il blu arriva fino ai bordi, sotto notch e home indicator */
             }
 
-            /* 1. Fullscreen container (background bleeds edge-to-edge) */
-            .controller-viewport {
-                position: absolute;
-                inset: 0;
-                width: 100svw;
-                height: 100svh;
-                background-color: #0000ff; /* Fills screen completely with no black borders */
+            /* Contenitore = solo area sicura */
+            .${CONST.phone_frame_controller_viewport_class} {
+                position: fixed;
+                top:    env(safe-area-inset-top, 0px);
+                right:  env(safe-area-inset-right, 0px);
+                bottom: env(safe-area-inset-bottom, 0px);
+                left:   env(safe-area-inset-left, 0px);
                 overflow: hidden;
                 touch-action: none;
+                container-type: size; /* abilita le unità cqw / cqh / cqmin */
+                background-color: #0000ff;
             }
 
-            /* 2. Controls calculate positions inside safe boundaries */
             .control-element {
                 position: absolute;
                 width: auto;
@@ -590,7 +591,7 @@ class PROJECT {
 
         for(const [controller_name, controller] of Object.entries(controllers))
         {
-            let html_text = `<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\"><title>BombTest</title><script src=\"eruda.js\"></script><script src=\"test_interact.js\"></script><link rel=\"stylesheet\" href=\"${controller_name}.css\"></head><body><div class=\"controller-viewport\">`;
+            let html_text = `<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\"><title>BombTest</title><script src=\"eruda.js\"></script><script src=\"test_interact.js\"></script><link rel=\"stylesheet\" href=\"${controller_name}.css\"></head><body><div class=\"${CONST.phone_frame_controller_viewport_class}\">`;
 
             // T: DEBUG
             console.log(`controller_name=${controller_name}`);
@@ -627,14 +628,12 @@ class PROJECT {
                     if (minimized)
                     {
                         html_element = `<div class=\"control-element\" id=\"${element_name}\"></div>`;
-                        // css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:20vmin;}`;
-                        css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:${element.fields.size.value}svmin;aspect-ratio:${aspect_ratio};}`;
+                        css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:${element.fields.size.value}cqmin;aspect-ratio:${aspect_ratio};}`;
                     }
                     else
                     {
                         html_element = `<div class=\"control-element\" id=\"${element_name}\"></div>`;
-                        // css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:20vmin;\n}\n`;
-                        css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:${element.fields.size.value}svmin;\naspect-ratio:${aspect_ratio};\n}\n`;
+                        css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:${element.fields.size.value}cqmin;\naspect-ratio:${aspect_ratio};\n}\n`;
                     }
 
                     html_file += html_element;
@@ -653,27 +652,27 @@ class PROJECT {
     static export_controller(controller_name)
     {
         let html_text = "";
+
         let css_text = `
-            body, html {
+            html, body {
+                margin: 0;
                 width: 100%;
                 height: 100%;
-                margin: 0;
-                padding: 0;
-                background-color: #000000; /* Hardware bezel area behind safe inset */
+                background-color: #0000ff; /* il blu arriva fino ai bordi, sotto notch e home indicator */
             }
 
-            /* 1. Fullscreen container (background bleeds edge-to-edge) */
-            .controller-viewport {
-                position: absolute;
-                inset: 0;
-                width: 100svw;
-                height: 100svh;
-                background-color: #0000ff; /* Fills screen completely with no black borders */
+            /* Contenitore = solo area sicura */
+            .${CONST.phone_frame_controller_viewport_class} {
+                position: fixed;
+                top:    env(safe-area-inset-top, 0px);
+                right:  env(safe-area-inset-right, 0px);
+                bottom: env(safe-area-inset-bottom, 0px);
+                left:   env(safe-area-inset-left, 0px);
                 overflow: hidden;
                 touch-action: none;
+                container-type: size; /* abilita le unità cqw / cqh / cqmin */
             }
 
-            /* 2. Controls calculate positions inside safe boundaries */
             .control-element {
                 position: absolute;
                 width: auto;
@@ -715,12 +714,12 @@ class PROJECT {
                 if (minimized)
                 {
                     html_element = `<div class=\"control-element\" id=\"${element_name}\"></div>`;
-                    css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:${element.fields.size.value}svmin;aspect-ratio:${aspect_ratio};}`;
+                    css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:${element.fields.size.value}cqmin;aspect-ratio:${aspect_ratio};}`;
                 }
                 else
                 {
                     html_element = `<div class=\"control-element\" id=\"${element_name}\"></div>`;
-                    css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:${element.fields.size.value}svmin;\naspect-ratio:${aspect_ratio};\n}\n`;
+                    css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:${element.fields.size.value}cqmin;\naspect-ratio:${aspect_ratio};\n}\n`;
                 }
 
                 html_text += html_element;
@@ -1354,7 +1353,7 @@ function setup_editor_page(editor_page)
     const editor_simulator_phone_frame_container = editor_page.querySelector("." + CONST.editor_simulator_phone_frame_container_class);
     const phone_frame = editor_page.querySelector("." + CONST.editor_simulator_phone_frame_class);
     // T: TODO This check will probably be eliminated in the future, it is here only because I will
-    // have some pages in some tabs that aren't 
+    // have some pages in some tabs that aren't real editors pages.
     if (editor_page.id != "page_hidden" && phone_frame != null)
     {
         phone_frame.id = CONST.editor_simulator_phone_frame_id + editor_page.id;
@@ -1376,6 +1375,7 @@ function setup_editor_page(editor_page)
         aspect_ratio_selector.addEventListener("input", aspect_ratio_option_selection);
         // T: Attach the event listener for selection of aspect-ratio (END)
     }
+
 }
 
 function create_editor_page(page_id)
@@ -1742,8 +1742,7 @@ function new_element_new_section(type_el)
     {
         new_el_id = PROJECT.new_dpad(UI.current_page.id, section.id);
     }
-    // T: TODO Missing radio buttons
-    else
+    else // T: TODO Missing radio buttons
     {
         // T: DEBUG
         console.log("Not handled type_el", type_el);
@@ -1899,7 +1898,6 @@ function render_simulator_phone()
 
 // T: This function is necessary only because we aren't rebuilding from zero the entire
 // Iframe each time we update it, so we expect that something is already settled down.
-// T: TODO Note that 
 function setup_simulator_phone(controller_id)
 {
     // T: DEBUG
@@ -1907,10 +1905,14 @@ function setup_simulator_phone(controller_id)
 
     const iframe = document.getElementById(CONST.editor_simulator_phone_frame_id + controller_id);
 
-    let html = `<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\"><title>BombTest</title><script src=\"eruda.js\"></script><script src=\"test_interact.js\"></script><link rel=\"stylesheet\" href=\"${controller_id}.css\"><style id="dynamic-styles"></style></head><body><div class=\"controller-viewport\">`;
+    let html = `<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\"><title>BombTest</title><script src=\"eruda.js\"></script><script src=\"test_interact.js\"></script><style id="dynamic-styles"></style></head><body><div class=\"${CONST.phone_frame_controller_viewport_class}\">`;
     html += "</div></body></html>";
 
     iframe.srcdoc = html;
+
+    iframe.addEventListener("load", () => {
+        update_simulator_phone(controller_id);
+    });
 }
 
 // T: OPT This function is probably already faster then render_simulator_phone. In this case,
@@ -1931,14 +1933,14 @@ function update_simulator_phone(controller_id)
 
     const iframe = document.getElementById(CONST.editor_simulator_phone_frame_id + controller_id);
     const iframe_doc = iframe.contentDocument;
-    const viewport = iframe_doc.querySelector("." + "controller-viewport");
+    const viewport = iframe_doc.querySelector("." + CONST.phone_frame_controller_viewport_class);
 
     // T: DEBUG
     console.log(viewport);
 
     viewport.innerHTML = html_file;
 
-    const style_tag = iframe_doc.getElementById("dynamic-styles");
+    const style_tag = iframe_doc.getElementById(CONST.phone_frame_controller_dynamic_styles_id);
     style_tag.textContent = css_file;
 
     // T: DEBUG

@@ -239,9 +239,20 @@ body {
     height: 320px;
 }
 
+/* T: This is the 16:9 aspect-ratio */
 .editor-simulator-phone-frame-container.aspect-ratio-IPhoneSE {
     width: 667px;
     height: 375px;
+}
+
+.editor-simulator-phone-frame-container.aspect-ratio-19_5-9 {
+    width: 844px;
+    height: 390px;
+}
+
+.editor-simulator-phone-frame-container.aspect-ratio-20-9 {
+    width: 915px;
+    height: 412px;
 }
 
 .editor-simulator-phone-frame-container iframe {
