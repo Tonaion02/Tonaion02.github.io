@@ -39,7 +39,7 @@
 
             <div class="scrollable-container-element" id="generic_element_hidden" draggable="true"></div>
             <div class="scrollable-container-element-title" id="title_generic_element_hidden">
-                <span></span>
+                <span class="scrollable-container-element-title-text"></span>
                 <span class="cross-scrollable-container-element" id="cross_generic_element_hidden">&times;</span>
             </div>
 
@@ -130,9 +130,17 @@
                         </div>
                     </div>
                     <div class="editor-simulator">
+                        <div class="editor-simulator-aspect-ratio-selector">
+                            <label class="label-aspect-ratio-selector">Aspect Ratio</label>
+                            <select class="aspect-ratio-selector" name="aspect-ratio" data-aspect_ratio="aspect-ratio-18-9">
+                                <option class="aspect-ratio-option" value="aspect-ratio-18-9" data-w="640" data-h="320" selected>18:9</option>
+                                <option class="aspect-ratio-option" value="aspect-ratio-IPhoneSE" data-w="667" data-h="375">IPhoneSE</option>
+                                <option class="aspect-ratio-option" value="" data-w="844" data-h="390">IPhone15</option>
+                            </select>
+                        </div>
                         <div class="editor-simulator-phone">
                             <div class="editor-simulator-phone-frame-borders">
-                                <div class="editor-simulator-phone-frame-container">
+                                <div class="editor-simulator-phone-frame-container aspect-ratio-18-9">
                                     <iframe class="editor-simulator-phone-frame" src="test_perfect_placement.html"></iframe>
                                 </div>
                             </div>
