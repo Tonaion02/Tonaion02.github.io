@@ -14,9 +14,12 @@ import { Vector2 } from './vector2.js';
 // T: TODO Re-Organize a little bit constants.
 const CONST =
 {
+<<<<<<< HEAD
     editor_version: "1.0.0",
     indexedDB_name: "BombEditor_autosave",
 
+=======
+>>>>>>> origin/main
     tab_header_id: "tab-header",
     // T: This need to be completed by the id of the controller
     tab_id: "tab_",
@@ -40,8 +43,11 @@ const CONST =
     cross_generic_element_id: "cross_generic_element_hidden",
 
     // T: This need to be completed by the id of the controller
+<<<<<<< HEAD
     textbox_display_name_id: "display_name_",
     // T: This need to be completed by the id of the controller
+=======
+>>>>>>> origin/main
     checkbox_device_orientation_id: "device_orientation_",
     // T: This need to be completed by the id of the controller
     checkbox_device_motion_id: "device_motion_",
@@ -64,8 +70,11 @@ const CONST =
     phone_frame_controller_viewport_class: "controller-viewport",
     phone_frame_controller_dynamic_styles_id: "dynamic-styles",
     phone_frame_controller_orientation: "portrait",
+<<<<<<< HEAD
 
     editor_controller_settings_class :"editor-page-section-controller-settings",
+=======
+>>>>>>> origin/main
 
     controller_content_class: "editor-page-controller-content",
     scrollable_container_element_class: "scrollable-container-element",
@@ -141,12 +150,15 @@ class PROJECT {
     // T: This is the object that represent the project
     static CURRENT_PROJ =
     {
+<<<<<<< HEAD
         project_version: CONST.editor_version,
 
         // T: A flag that is used to indicate if the project is updated and
         // it's not already saved.
         is_dirty: false,
 
+=======
+>>>>>>> origin/main
         next_controller_id: 0,
         next_group_id: 0,
         next_element_id: 0,
@@ -183,14 +195,21 @@ class PROJECT {
 
     static new_controller()
     {
+<<<<<<< HEAD
         this.CURRENT_PROJ.is_dirty = true;
 
+=======
+>>>>>>> origin/main
         const controller_id = "controller_" + this.CURRENT_PROJ.next_controller_id;
         this.CURRENT_PROJ.controllers[controller_id] =
         {
             controller_name: controller_id,
+<<<<<<< HEAD
             display_name: controller_id,             // T: This is the name that is displayed, so that is seen
             settings:
+=======
+            settings: 
+>>>>>>> origin/main
             {
                 device_orientation:     false,
                 device_motion:          false,
@@ -211,6 +230,7 @@ class PROJECT {
 
     static new_group(controller_id)
     {
+<<<<<<< HEAD
         this.CURRENT_PROJ.is_dirty = true;
 
         const new_group_id = "group_" + this.CURRENT_PROJ.next_group_id;
@@ -218,6 +238,13 @@ class PROJECT {
         const new_group =
         {
             elems_order: [],
+=======
+        const new_group_id = "group_" + this.CURRENT_PROJ.next_group_id;
+        this.CURRENT_PROJ.next_group_id += 1;
+        const new_group = 
+        {
+            elems_order: [], 
+>>>>>>> origin/main
             elems: {},
         };
         const controller = this.CURRENT_PROJ.controllers[controller_id];
@@ -229,8 +256,11 @@ class PROJECT {
 
     static new_element(controller_id, group_id, type_el)
     {
+<<<<<<< HEAD
         this.CURRENT_PROJ.is_dirty = true;
 
+=======
+>>>>>>> origin/main
         let new_el_id = null;
 
         if (type_el == PROJECT.TYPES.BUTTON)
@@ -459,7 +489,11 @@ class PROJECT {
             properties:
             {
                 "title element":    "Radio buttons",
+<<<<<<< HEAD
                 "aspect-ratio":     "1.3/1",
+=======
+                "aspect-ratio":     "1.5/1",
+>>>>>>> origin/main
             },
         };
 
@@ -512,8 +546,11 @@ class PROJECT {
     {
         this.CURRENT_PROJ.is_dirty = true;
 
+<<<<<<< HEAD
         const controller = this.CURRENT_PROJ.controllers[controller_id];
 
+=======
+>>>>>>> origin/main
         const index_to_move = controller.groups_order.indexOf(group_id_to_move);
         const index_where_to_move = controller.groups_order.indexOf(group_id_where_to_move);
 
@@ -815,8 +852,164 @@ class PROJECT {
         return files;
     }
 
+<<<<<<< HEAD
     // T: This is used to export a single controller like html so it's possible to make a granular update
     static export_html_controller(controller_name)
+=======
+    static export_controller(controller_name)
+    {
+        let html_text = "";
+        let css_text = "";
+
+        const controller = this.CURRENT_PROJ.controllers[controller_name];
+        let minimized = false;
+
+        // T: DEBUG
+        console.log(controller);
+
+        for(const [group_name, group] of Object.entries(controller.groups))
+        {
+            // T: DEBUG
+            console.log(`group_name=${group_name}`);
+            console.log(group);
+
+            for(const [element_name, element] of Object.entries(group.elems))
+            {
+                // T: DEBUG
+                console.log(`element_name=${element_name}`);
+                console.log(element);
+
+                let html_element;
+                let css_element;
+
+                let aspect_ratio = "1/1";
+                if (Object.hasOwn(element.properties, "aspect-ratio"))
+                {
+                    // T: DEBUG
+                    console.log("different aspect-ratio");
+
+                    aspect_ratio = element.properties["aspect-ratio"];
+                }
+
+                if (minimized)
+                {
+                    html_element = PROJECT.export_html_element(element, element_name);
+
+                    css_element = `#${element_name}{left:${element.fields.x.value}%;top:${element.fields.y.value}%;height:${element.fields.size.value}cqmin;\naspect-ratio:${aspect_ratio};\n}\n`;
+                }
+                else
+                {
+                    html_element = PROJECT.export_html_element(element, element_name);
+
+                    css_element = `\n#${element_name}\n{\n\tleft:${element.fields.x.value}%;\n\ttop:${element.fields.y.value}%;\n\theight:${element.fields.size.value}cqmin;\naspect-ratio:${aspect_ratio};\n}\n`;
+                }
+
+                console.log(html_element);
+
+                html_text += html_element;
+                css_text += css_element;
+            }
+        }
+
+        return [html_text, css_text];
+    }
+
+    static export_html_element(element, element_name)
+    {
+        const f = element.fields;
+
+        let html_element = "";
+        html_element += `\n<div class=\"control-element\" id=\"${element_name}\">\n`;
+
+        if (element.type === this.TYPES.BUTTON)
+        {
+            const id = f.id.value;
+            const text = f["text displayed"].value;
+            html_element += 
+                `<button id="${id}" class="type-btn style-btn">
+                    <span class="btn-label">${text}</span>
+                </button>`;
+        }
+        else if (element.type === this.TYPES.SLIDER)
+        {
+            const id = f.id.value;
+            const label = f["text displayed"].value;
+            const min = f["min value"].value;
+            const max = f["max value"].value;
+            const val = f["default value"].value;
+            const forward = f.sync.value === true || f.sync.value === "true";
+
+            html_element +=
+                `<div class="control-slider-box">
+                    <label for="${id}">${label}: <span id="${id}_sliderDisplay" class="type-slider-label">${val}</span></label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="${id}" class="type-slider" min="${min}" max="${max}" value="${val}" data-forward="${forward}">
+                    </div>
+                </div>`;
+        }
+        else if (element.type === this.TYPES.CHECKBOX)
+        {
+            const id = f.id.value;
+            const label = f["text displayed"].value;
+            const checked = (f["default value"].value === true || f["default value"].value === "true") ? "checked" : "";
+            const forward = f.sync.value === true || f.sync.value === "true";
+
+            html_element +=
+                `<label class="checkbox-switch">
+                    <span class="checkbox-label">${label}</span>
+                    <span class="checkbox-slider-wrapper">
+                        <input class="type-checkbox" type="checkbox" id="${id}" ${checked} data-forward="${forward}">
+                        <span class="checkbox-slider"></span>
+                    </span>
+                </label>`;
+        }
+        else if (element.type === this.TYPES.RADIO_BUTTON)
+        {
+            const groupId = f.id.value;
+            const groupName = f.name.value;
+            const options = f.options.value;
+
+            let optionsHtml = "";
+            options.forEach((optText, index) => {
+                const checked = index === 0 ? "checked" : "";
+                optionsHtml += `
+                    <label class="radio-option">
+                        <input id="${groupId}_${index}" class="type-radio-button" type="radio" name="${groupName}" value="${optText}" ${checked}>
+                        <span class="radio-mark"></span>
+                        <span class="radio-label">${optText}</span>
+                    </label>
+                `;
+            });
+
+            html_element += `<div id="${groupId}" class="type-radio-group radio-group" data-forward="true">${optionsHtml}</div>`;
+        }
+        else if (element.type === this.TYPES.DPAD)
+        {
+            html_element +=
+                `<div class="dpad">
+                    <button id="${f.up.value}" class="dpad-btn up" aria-label="Up">${f.up.text_displayed}</button>
+                    <button id="${f.left.value}" class="dpad-btn left" aria-label="Left">${f.left.text_displayed}</button>
+                    <div class="dpad-center"></div>
+                    <button id="${f.right.value}" class="dpad-btn right" aria-label="Right">${f.right.text_displayed}</button>
+                    <button id="${f.down.value}" class="dpad-btn down" aria-label="Down">${f.down.text_displayed}</button>
+                </div>`;
+        }
+        else if (element.type === this.TYPES.ANALOG_STICK)
+        {
+            const id = f.id.value;
+            html_element +=
+                `<div id="${id}" class="type-analog-stick analog-stick-base">
+                    <div id="${id}_knob" class="analog-stick-knob"></div>
+                </div>`;
+        }
+
+        html_element += `\n</div>\n`;
+
+        return html_element;
+    }
+
+    static import_project(project_json)
+>>>>>>> origin/main
     {
         let html_text = "";
         let css_text = "";
@@ -990,8 +1183,12 @@ function new_controller(event)
 function create_tab(tab_el, page_id)
 {
     tab_el.dataset.page_id = page_id;
+<<<<<<< HEAD
     tab_el.id = CONST.tab_id + page_id;
     
+=======
+
+>>>>>>> origin/main
     tab_el.addEventListener("pointerdown", on_click_tab);
     tab_el.children[1].addEventListener("click", on_close_tab);
 
@@ -1443,6 +1640,7 @@ function on_drag_leave_container_element(event)
 
 
 
+<<<<<<< HEAD
 // T: Project menu part (START)
 function setup_project_menu()
 {
@@ -1593,6 +1791,22 @@ function create_tab2(controller_id)
     new_tab.title = controller.display_name;
 
     const new_button = tab_header_div.children[tab_header_div.children.length - 2];
+=======
+
+
+// T: TODO Rename this function
+function create_tab2(controller_id)
+{
+    const tab_header_div = document.getElementById(CONST.tab_header_id);
+    const new_tab = tab_header_div.children[0].cloneNode(true);
+    new_tab.classList.remove("selected");
+
+    // T: TODO Probably there is the necessity to pass also the title of the tab...
+    new_tab.children[0].textContent = controller_id;
+    new_tab.title = controller_id;
+
+    const new_button = tab_header_div.children[tab_header_div.children.length - 1];
+>>>>>>> origin/main
     tab_header_div.insertBefore(new_tab, new_button);
 
     create_tab(new_tab, controller_id);
@@ -1651,6 +1865,7 @@ function aspect_ratio_option_selection(event)
     editor_simulator_phone_frame_container.classList.add(value_option);
 }
 
+<<<<<<< HEAD
 // T: TODO Probably it's necessary to re-architect how the entire settings and not settings part of the controller
 // is handled because otherwise each time we need to add something will be a fucking nightmare...
 function setup_editor_page_section_controller_settings(editor_page)
@@ -1681,6 +1896,24 @@ function setup_editor_page_section_controller_settings(editor_page)
     checkbox_device_motion.addEventListener("change", (event) => 
     {
         PROJECT.update_settings(editor_page.id);
+=======
+function setup_editor_page_section_controller_settings(editor_page)
+{
+    const checkbox_device_orientation = document.getElementById(CONST.checkbox_device_orientation_id + editor_page.id);
+    checkbox_device_orientation.addEventListener("click", (event) =>
+    {
+        const checkbox = checkbox_device_orientation.children[0];
+        const controller = PROJECT.CURRENT_PROJ.controllers[editor_page.id];
+        controller.settings.device_orientation = checkbox.checked;
+    });
+
+    const checkbox_device_motion = document.getElementById(CONST.checkbox_device_motion_id + editor_page.id);
+    checkbox_device_motion.addEventListener("click", (event) => 
+    {
+        const checkbox = checkbox_device_orientation.children[0];
+        const controller = PROJECT.CURRENT_PROJ.controllers[editor_page.id];
+        controller.settings.device_motion = checkbox.checked;
+>>>>>>> origin/main
     });
 
     const button_toggle_orientation = document.getElementById(CONST.button_toggle_orientation_id + editor_page.id);
@@ -1688,9 +1921,18 @@ function setup_editor_page_section_controller_settings(editor_page)
     {
         const orientation_label = button_toggle_orientation.children[1];
 
+<<<<<<< HEAD
         if (button_toggle_orientation.dataset.orientation === "landscape")
         {
             button_toggle_orientation.dataset.orientation = "portrait";
+=======
+        const controller = PROJECT.CURRENT_PROJ.controllers[editor_page.id];
+
+        if (button_toggle_orientation.dataset.orientation === "landscape")
+        {
+            button_toggle_orientation.dataset.orientation = "portrait";
+            controller.settings.orientation = "portrait";
+>>>>>>> origin/main
             orientation_label.textContent = "Portrait";
 
             button_toggle_orientation.classList.remove("is-landscape");
@@ -1698,13 +1940,20 @@ function setup_editor_page_section_controller_settings(editor_page)
         else
         {
             button_toggle_orientation.dataset.orientation = "landscape";
+<<<<<<< HEAD
+=======
+            controller.settings.orientation = "landscape";
+>>>>>>> origin/main
             orientation_label.textContent = "Landscape";
 
             button_toggle_orientation.classList.add("is-landscape");
         }
 
+<<<<<<< HEAD
         PROJECT.update_settings(editor_page.id);
 
+=======
+>>>>>>> origin/main
         update_simulator_orientation(editor_page.id);
     });
 }
@@ -1726,6 +1975,7 @@ function setup_editor_page(editor_page)
         const settings_section = sections[0];
         const settings_section_content = settings_section.children[1];
 
+<<<<<<< HEAD
         const textbox_display_name = settings_section_content.children[0];
         textbox_display_name.id = CONST.textbox_display_name_id + editor_page.id;
 
@@ -1736,6 +1986,15 @@ function setup_editor_page(editor_page)
         checkbox_device_motion.id = CONST.checkbox_device_motion_id + editor_page.id;
 
         const button_toggle_orientation = settings_section_content.children[3];
+=======
+        const checkbox_device_orientation = settings_section_content.children[0];
+        checkbox_device_orientation.id = CONST.checkbox_device_orientation_id + editor_page.id;
+
+        const checkbox_device_motion = settings_section_content.children[1];
+        checkbox_device_motion.id = CONST.checkbox_device_motion_id + editor_page.id;
+
+        const button_toggle_orientation = settings_section_content.children[2];
+>>>>>>> origin/main
         button_toggle_orientation.id = CONST.button_toggle_orientation_id + editor_page.id;
 
         // T: Setup the editor part for the controller settings
@@ -1838,8 +2097,11 @@ function next_section()
     return "section_" + UI.next_section;
 }
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> origin/main
 function create_element(controller_id, group_id, el_id, type_element, section)
 {
     const html_element = document.getElementById("generic_element_hidden").cloneNode(true);
@@ -1983,8 +2245,12 @@ function create_element(controller_id, group_id, el_id, type_element, section)
             });
             // T: Prevent dragging of section and element (END)
 
+<<<<<<< HEAD
             input.addEventListener("input", (event) => 
             {
+=======
+            input.addEventListener("input", (event) => {
+>>>>>>> origin/main
                 span_value.textContent = input.value;
 
                 PROJECT.update(controller_id, group_id, el_id);
@@ -2043,10 +2309,14 @@ function create_element(controller_id, group_id, el_id, type_element, section)
                 PROJECT.update(controller_id, group_id, el_id);
 
                 update_simulator_phone(controller_id);
+<<<<<<< HEAD
             }
 
             const more_option = html_field.children[0];
             more_option.addEventListener("click", new_option_button);
+=======
+            });
+>>>>>>> origin/main
         }
         else
         {
@@ -2106,6 +2376,7 @@ function generate_ui_from_project()
 
         // T: Setup the UI based on the settings part of this controller (START)
         const settings = controller.settings;
+<<<<<<< HEAD
 
         let checkbox;
         let textbox;
@@ -2113,6 +2384,9 @@ function generate_ui_from_project()
         const textbox_display_name = document.getElementById(CONST.textbox_display_name_id + controller_id);
         textbox = textbox_display_name.children[1];
         textbox.value = controller.display_name;
+=======
+        let checkbox;
+>>>>>>> origin/main
 
         const checkbox_device_motion = document.getElementById(CONST.checkbox_device_motion_id + controller_id);
         checkbox = checkbox_device_motion.children[0];
@@ -2177,6 +2451,8 @@ function new_element_new_section(type_el)
     controller_content.appendChild(section);
 
     new_element_in_section(type_el, section);
+<<<<<<< HEAD
+=======
 }
 
 function new_element_in_section(type_el, section)
@@ -2196,6 +2472,33 @@ function new_element(type_el, event)
 {
     const section = event.currentTarget.closest("." + CONST.section_class);
     new_element_in_section(type_el, section);
+>>>>>>> origin/main
+}
+
+function new_element_in_section(type_el, section)
+{
+<<<<<<< HEAD
+    const current_section_content = section.querySelector("." + CONST.section_content_class);
+
+    const new_el_id = PROJECT.new_element(UI.current_page.id, section.id, type_el);
+
+    const new_html_el = create_element(UI.current_page.id, section.id, new_el_id, type_el, section);
+
+    current_section_content.appendChild(new_html_el);
+
+    update_simulator_phone(UI.current_page.id);
+}
+
+function new_element(type_el, event)
+{
+    const section = event.currentTarget.closest("." + CONST.section_class);
+    new_element_in_section(type_el, section);
+=======
+    const buttons_group = event.target.parentElement;
+
+    const new_option = buttons_group.children[1].cloneNode(true);
+    buttons_group.appendChild(new_option);
+>>>>>>> origin/main
 }
 
 function new_button(event)
@@ -2288,7 +2591,11 @@ function setup_simulator_phone(controller_id)
 // and not all the controllers.
 function update_simulator_phone(controller_id)
 {
+<<<<<<< HEAD
     const files = PROJECT.export_html_controller(controller_id);
+=======
+    const files = PROJECT.export_controller(controller_id);
+>>>>>>> origin/main
     const html_file = files[0];
     const css_file = files[1];
 
@@ -2307,7 +2614,11 @@ function update_simulator_phone(controller_id)
 
     const style_tag = iframe_doc.getElementById(CONST.phone_frame_controller_dynamic_styles_id);
     style_tag.textContent = "";
+<<<<<<< HEAD
     style_tag.textContent += 
+=======
+    style_tag.textContent = 
+>>>>>>> origin/main
     `.control-element {
         background-color: rgba(165, 42, 42, 0.3);
     }\n`;
@@ -2341,9 +2652,13 @@ function update_simulator_orientation(controller_id)
 
 
 
+<<<<<<< HEAD
 
 
 async function import_project(zip_file)
+=======
+function save_project(event)
+>>>>>>> origin/main
 {
     try
     {
@@ -2474,6 +2789,7 @@ function setup_ui()
 
     for (let tab_el of tab_header_div.children)
     {
+<<<<<<< HEAD
         if (tab_el.id == CONST.new_tab_id)
         {
             tab_el.addEventListener("pointerdown", new_controller);
@@ -2482,6 +2798,11 @@ function setup_ui()
         {
             // T: DEBUG
             console.log("We aren't doing nothing for the button menu");
+=======
+        if (tab_el.id == "new-tab")
+        {
+            tab_el.addEventListener("pointerdown", new_controller);
+>>>>>>> origin/main
         }
         else
         {
@@ -2513,6 +2834,7 @@ function setup_ui()
 
     const export_html_button = document.getElementById(CONST.export_html_button_id);
     export_html_button.addEventListener("click", export_html);
+<<<<<<< HEAD
 
 
 
@@ -2525,6 +2847,8 @@ function setup_ui()
     {
         import_project(storage.loaded_project);
     }
+=======
+>>>>>>> origin/main
 }
 
 

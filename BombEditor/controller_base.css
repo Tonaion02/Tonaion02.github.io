@@ -15,10 +15,20 @@
     --text-main: #ffffff;
     --text-muted: #c4c4cc;
 
+<<<<<<< HEAD
     /* Unified hardware indicator LED color (shared across radio, slider, and checkbox) */
     --led-color: #f59e0b;
     --led-bright: #fbbf24;
     --led-glow: rgba(245, 158, 11, 0.35);
+=======
+    /* Hardware indicator LEDs inspired by reference panel */
+    --led-amber: #f59e0b;
+    --led-amber-bright: #fbbf24;
+    --led-amber-glow: rgba(245, 158, 11, 0.35);
+    --led-green: #10b981;
+    --led-green-bright: #34d399;
+    --led-green-glow: rgba(16, 185, 129, 0.4);
+>>>>>>> origin/main
 }
 
 *, *::before, *::after {
@@ -171,9 +181,15 @@ html, body {
 }
 
 .type-slider-label {
+<<<<<<< HEAD
     color: var(--led-bright);
     font-variant-numeric: tabular-nums;
     text-shadow: 0 0 8px var(--led-glow);
+=======
+    color: var(--led-green-bright);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px var(--led-green-glow);
+>>>>>>> origin/main
     flex-shrink: 0;
 }
 
@@ -192,7 +208,11 @@ html, body {
     height: 24px;
     margin: 0;
     background: transparent;
+<<<<<<< HEAD
     accent-color: var(--led-bright);
+=======
+    accent-color: var(--led-green-bright);
+>>>>>>> origin/main
     cursor: pointer;
     touch-action: none;
     -webkit-tap-highlight-color: transparent;
@@ -215,12 +235,20 @@ html, body {
     margin-top: -7.5px;
     border-radius: 4px;
     background:
+<<<<<<< HEAD
         linear-gradient(90deg, transparent 34%, var(--led-color) 42%, #fef3c7 50%, var(--led-color) 58%, transparent 66%) center / 100% 62% no-repeat,
+=======
+        linear-gradient(90deg, transparent 34%, var(--led-green) 42%, #a7f3d0 50%, var(--led-green) 58%, transparent 66%) center / 100% 62% no-repeat,
+>>>>>>> origin/main
         linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.2),
         inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+<<<<<<< HEAD
         0 0 8px var(--led-glow),
+=======
+        0 0 8px var(--led-green-glow),
+>>>>>>> origin/main
         0 3px 6px rgba(0, 0, 0, 0.85);
 }
 
@@ -239,16 +267,28 @@ html, body {
     border: none;
     border-radius: 4px;
     background:
+<<<<<<< HEAD
         linear-gradient(90deg, transparent 34%, var(--led-color) 42%, #fef3c7 50%, var(--led-color) 58%, transparent 66%) center / 100% 62% no-repeat,
+=======
+        linear-gradient(90deg, transparent 34%, var(--led-green) 42%, #a7f3d0 50%, var(--led-green) 58%, transparent 66%) center / 100% 62% no-repeat,
+>>>>>>> origin/main
         linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.2),
         inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+<<<<<<< HEAD
         0 0 8px var(--led-glow),
         0 3px 6px rgba(0, 0, 0, 0.85);
 }
 
 /* 3. CHECKBOX / TOGGLE SWITCH (Hit area restricted to the toggle switch itself) */
+=======
+        0 0 8px var(--led-green-glow),
+        0 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* 3. CHECKBOX / TOGGLE SWITCH (Proportional to 2/1 aspect-ratio) */
+>>>>>>> origin/main
 .checkbox-switch {
     position: relative;
     display: flex;
@@ -262,8 +302,12 @@ html, body {
     padding: 0 4%;
     gap: 0;
     container-type: size;
+<<<<<<< HEAD
     pointer-events: none;
     cursor: default;
+=======
+    cursor: pointer;
+>>>>>>> origin/main
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -291,8 +335,11 @@ html, body {
     width: 80cqh;
     height: 42cqh;
     flex-shrink: 0;
+<<<<<<< HEAD
     pointer-events: auto;
     cursor: pointer;
+=======
+>>>>>>> origin/main
 }
 
 .checkbox-switch input {
@@ -329,19 +376,31 @@ html, body {
 }
 
 .checkbox-switch input:checked + .checkbox-slider {
+<<<<<<< HEAD
     background-color: #241f18;
     box-shadow:
         inset 0 2px 5px rgba(0, 0, 0, 0.85),
         inset 0 0 0 1px rgba(245, 158, 11, 0.55),
         0 0 8px var(--led-glow);
+=======
+    background-color: #27272a;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+>>>>>>> origin/main
 }
 
 .checkbox-switch input:checked + .checkbox-slider::before {
     transform: translateX(38cqh);
+<<<<<<< HEAD
     background: radial-gradient(circle at 35% 30%, #fef3c7 0%, var(--led-bright) 55%, var(--led-color) 100%);
     box-shadow:
         0 0 8px var(--led-color),
         0 0 2px #ffffff;
+=======
+    background: radial-gradient(circle at 35% 30%, #ffffff, #d4d4d8);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+>>>>>>> origin/main
 }
 
 /* 4. RADIO GROUP (Vertical stack of hardware selector keys with LED indicator) */
@@ -420,9 +479,15 @@ html, body {
 }
 
 .radio-option input[type="radio"]:checked + .radio-mark {
+<<<<<<< HEAD
     background-color: var(--led-bright);
     box-shadow:
         0 0 8px var(--led-color),
+=======
+    background-color: var(--led-amber-bright);
+    box-shadow:
+        0 0 8px var(--led-amber),
+>>>>>>> origin/main
         0 0 2px #ffffff;
 }
 
@@ -443,7 +508,11 @@ html, body {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
+<<<<<<< HEAD
 /* 5. D-PAD (Strict 1:1 circle with distinct beveled directional keys) */
+=======
+/* 5. D-PAD (Strict 1:1 circle with zero default button padding) */
+>>>>>>> origin/main
 .dpad {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -452,7 +521,10 @@ html, body {
         ".     up    ."
         "left center right"
         ".    down   .";
+<<<<<<< HEAD
     gap: 2.2%;
+=======
+>>>>>>> origin/main
     width: 100%;
     height: 100%;
     aspect-ratio: 1 / 1;
@@ -477,18 +549,29 @@ html, body {
     padding: 0;
     line-height: 1;
     overflow: hidden;
+<<<<<<< HEAD
     background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-mid) 60%, var(--surface-low) 100%);
     color: var(--text-muted);
     border: 1px solid rgba(0, 0, 0, 0.75);
+=======
+    background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
+    color: var(--text-muted);
+    border: none;
+>>>>>>> origin/main
     font-size: 20cqh;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow:
+<<<<<<< HEAD
         inset 0 1px 0 rgba(255, 255, 255, 0.16),
         inset 0 -2px 0 rgba(0, 0, 0, 0.65),
         0 3px 5px rgba(0, 0, 0, 0.75);
+=======
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 3px 5px rgba(0, 0, 0, 0.7);
+>>>>>>> origin/main
     transition: none;
     pointer-events: none;
     touch-action: none;
@@ -496,6 +579,7 @@ html, body {
 
 .dpad-btn:active,
 .dpad-btn.is-pressed {
+<<<<<<< HEAD
     background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface-mid) 100%);
     color: #ffffff;
     transform: scale(0.96);
@@ -515,6 +599,22 @@ html, body {
     background: radial-gradient(circle at center, var(--well-bg) 35%, var(--surface-low) 100%);
     border: 1px solid rgba(0, 0, 0, 0.7);
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+=======
+    background: linear-gradient(180deg, #52525b 0%, #3f3f46 100%);
+    color: #ffffff;
+    transform: scale(0.97);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.up     { grid-area: up;    border-radius: 22% 22% 0 0; }
+.left   { grid-area: left;  border-radius: 22% 0 0 22%; }
+.right  { grid-area: right; border-radius: 0 22% 22% 0; }
+.down   { grid-area: down;  border-radius: 0 0 22% 22%; }
+
+.dpad-center {
+    grid-area: center;
+    background: radial-gradient(circle at center, #18191d 0%, var(--surface-low) 80%);
+>>>>>>> origin/main
 }
 
 /* 6. ANALOG STICK (Strict 1:1 circle) */
