@@ -1,0 +1,617 @@
+:root {
+    --chassis-bg: #141416;
+    --chassis-dot: #1f1f23;
+    --well-bg: #090a0c;
+
+    /* Unified hardware charcoal scale shared across buttons, sliders, and controls */
+    --surface-hi: #2e3036;
+    --surface-mid: #232429;
+    --surface-low: #1a1b1f;
+    --surface-deep: #0f1013;
+
+    --silver-bright: #e4e4e7;
+    --silver-mid: #a1a1aa;
+    --silver-dim: #71717a;
+    --text-main: #ffffff;
+    --text-muted: #c4c4cc;
+
+    /* Unified hardware indicator LED color (shared across radio, slider, and checkbox) */
+    --led-color: #f59e0b;
+    --led-bright: #fbbf24;
+    --led-glow: rgba(245, 158, 11, 0.35);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--chassis-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    overscroll-behavior-y: auto;
+    touch-action: none;
+    overflow: hidden;
+}
+
+/* Safe area container with container queries enabled */
+.controller-viewport {
+    position: fixed;
+    top:    env(safe-area-inset-top, 0px);
+    right:  env(safe-area-inset-right, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left:   env(safe-area-inset-left, 0px);
+    overflow: hidden;
+    touch-action: none;
+    container-type: size;
+    background-color: var(--chassis-bg);
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.03) 0%, transparent 70%),
+        radial-gradient(var(--chassis-dot) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 10px 10px;
+}
+
+/* Positioning wrapper: NO container-type here so width: auto resolves via aspect-ratio */
+.control-element {
+    position: absolute;
+    display: block;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.control-element.editor-selected {
+    outline: 2px dashed rgba(255, 255, 255, 0.55);
+    outline-offset: -2px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 1. BUTTON (Container query on .style-btn so .btn-label scales with button height) */
+.style-btn {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    container-type: size;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-mid) 55%, var(--surface-low) 100%);
+    border: none;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.65),
+        0 3px 0 var(--surface-deep),
+        0 6px 12px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: none;
+}
+
+.btn-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 26cqh;
+    line-height: 1.15;
+    pointer-events: none;
+    transition: none;
+}
+
+.style-btn:active,
+.style-btn.is-pressed {
+    background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface-mid) 100%);
+    transform: translateY(1.5px);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 1px 0 var(--surface-deep),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.style-btn:active .btn-label,
+.style-btn.is-pressed .btn-label {
+    transform: scale(0.98);
+    color: var(--silver-bright);
+}
+
+/* 2. SLIDER (Horizontal hardware fader module with recessed slot & LED cap) */
+.control-slider-box {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--surface-mid) 0%, var(--surface-low) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.65),
+        0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.control-slider-box label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(0.82rem, 4.4cqmin, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.type-slider-label {
+    color: var(--led-bright);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px var(--led-glow);
+    flex-shrink: 0;
+}
+
+.slider-wrapper {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.slider-wrapper input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--led-bright);
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slider-wrapper input[type="range"]::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--well-bg);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.slider-wrapper input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 22px;
+    margin-top: -7.5px;
+    border-radius: 4px;
+    background:
+        linear-gradient(90deg, transparent 34%, var(--led-color) 42%, #fef3c7 50%, var(--led-color) 58%, transparent 66%) center / 100% 62% no-repeat,
+        linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+        0 0 8px var(--led-glow),
+        0 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+.slider-wrapper input[type="range"]::-moz-range-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--well-bg);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.slider-wrapper input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 22px;
+    border: none;
+    border-radius: 4px;
+    background:
+        linear-gradient(90deg, transparent 34%, var(--led-color) 42%, #fef3c7 50%, var(--led-color) 58%, transparent 66%) center / 100% 62% no-repeat,
+        linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.65),
+        0 0 8px var(--led-glow),
+        0 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* 3. CHECKBOX / TOGGLE SWITCH (Hit area restricted to the toggle switch itself) */
+.checkbox-switch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 4%;
+    gap: 0;
+    container-type: size;
+    pointer-events: none;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.checkbox-label {
+    flex-shrink: 0;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 21cqh;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    color: #ffffff;
+    opacity: 1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+}
+
+.checkbox-slider-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 6cqh;
+    width: 80cqh;
+    height: 42cqh;
+    flex-shrink: 0;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.checkbox-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--well-bg);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 9999px;
+}
+
+.checkbox-slider::before {
+    position: absolute;
+    content: "";
+    height: 32cqh;
+    width: 32cqh;
+    left: 5cqh;
+    top: 5cqh;
+    background: radial-gradient(circle at 35% 30%, #71717a, #3f3f46);
+    transition: transform 0.2s ease-in-out, background 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.checkbox-switch input:checked + .checkbox-slider {
+    background-color: #241f18;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(245, 158, 11, 0.55),
+        0 0 8px var(--led-glow);
+}
+
+.checkbox-switch input:checked + .checkbox-slider::before {
+    transform: translateX(38cqh);
+    background: radial-gradient(circle at 35% 30%, #fef3c7 0%, var(--led-bright) 55%, var(--led-color) 100%);
+    box-shadow:
+        0 0 8px var(--led-color),
+        0 0 2px #ffffff;
+}
+
+/* 4. RADIO GROUP (Vertical stack of hardware selector keys with LED indicator) */
+.radio-group {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 5px;
+    border-radius: 12px;
+    background: #18191d;
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.radio-option {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--surface-mid) 0%, var(--surface-low) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 2px 5px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    position: relative;
+    font-size: clamp(0.85rem, 4.6cqmin, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--silver-dim);
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.radio-option:has(input[type="radio"]:checked) {
+    background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-mid) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-mark {
+    width: 4px;
+    height: 46%;
+    min-height: 8px;
+    max-height: 16px;
+    border-radius: 999px;
+    background-color: #363840;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.radio-option input[type="radio"]:checked + .radio-mark {
+    background-color: var(--led-bright);
+    box-shadow:
+        0 0 8px var(--led-color),
+        0 0 2px #ffffff;
+}
+
+.radio-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    padding-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.15;
+    transition: color 0.16s ease, text-shadow 0.16s ease;
+}
+
+.radio-option input[type="radio"]:checked ~ .radio-label {
+    color: var(--text-main);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* 5. D-PAD (Strict 1:1 circle with distinct beveled directional keys) */
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        ".     up    ."
+        "left center right"
+        ".    down   .";
+    gap: 2.2%;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    background: radial-gradient(circle at 50% 50%, var(--well-bg) 56%, var(--surface-low) 100%);
+    padding: 8%;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 6px 14px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 8px 20px rgba(0, 0, 0, 0.5);
+    container-type: size;
+    touch-action: none;
+}
+
+.dpad-btn {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    line-height: 1;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-mid) 60%, var(--surface-low) 100%);
+    color: var(--text-muted);
+    border: 1px solid rgba(0, 0, 0, 0.75);
+    font-size: 20cqh;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+        0 3px 5px rgba(0, 0, 0, 0.75);
+    transition: none;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.dpad-btn:active,
+.dpad-btn.is-pressed {
+    background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface-mid) 100%);
+    color: #ffffff;
+    transform: scale(0.96);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.up     { grid-area: up;    border-radius: 22% 22% 10% 10%; }
+.left   { grid-area: left;  border-radius: 22% 10% 10% 22%; }
+.right  { grid-area: right; border-radius: 10% 22% 22% 10%; }
+.down   { grid-area: down;  border-radius: 10% 10% 22% 22%; }
+
+.dpad-center {
+    grid-area: center;
+    border-radius: 18%;
+    background: radial-gradient(circle at center, var(--well-bg) 35%, var(--surface-low) 100%);
+    border: 1px solid rgba(0, 0, 0, 0.7);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+/* 6. ANALOG STICK (Strict 1:1 circle) */
+.analog-stick-base {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #08080a 45%, #18191d 85%, #27282e 100%);
+    box-shadow:
+        inset 0 8px 18px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1),
+        0 6px 16px rgba(0, 0, 0, 0.65);
+    position: relative;
+    touch-action: none;
+}
+
+.analog-stick-knob {
+    width: 86%;
+    height: 86%;
+    border-radius: 50%;
+    top: 7%;
+    left: 7%;
+    position: relative;
+    pointer-events: none;
+    touch-action: none;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14) 0%, transparent 52%),
+        repeating-radial-gradient(
+            circle at center,
+            #26272c 0%,
+            #26272c 48%,
+            #383a42 51%,
+            #1a1b1f 54%,
+            #26272c 58%
+        );
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* 7. FULLSCREEN & ORIENTATION OVERLAYS */
+.screen-guard-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, rgba(28, 29, 34, 0.96), rgba(12, 12, 14, 0.99));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 24px;
+    color: var(--text-main);
+}
+
+.screen-guard-overlay.hidden {
+    display: none;
+}
+
+.start-fullscreen-btn {
+    padding: 16px 32px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface-low) 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 3px 0 var(--surface-deep),
+        0 6px 14px rgba(0, 0, 0, 0.6);
+    transition: none;
+}
+
+.start-fullscreen-btn:active {
+    background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface-mid) 100%);
+    transform: translateY(1.5px);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.8),
+        0 1px 0 var(--surface-deep);
+}
+
+.rotate-icon {
+    font-size: 2.5rem;
+}
+
+.rotate-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
